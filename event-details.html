@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Details – TicketVerse</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <!-- <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" /> -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .back-link {
+      display:inline-flex; align-items:center; gap:8px;
+      color:var(--text-muted); text-decoration:none; font-size:0.88rem;
+      padding:1.5rem 5% 0; display:block; transition:color 0.2s;
+    }
+    .back-link:hover { color:var(--gold); }
+
+    /* ── Hero Banner ── */
+    .ev-hero {
+      position:relative; height:420px;
+      display:flex; align-items:flex-end;
+      padding:0 5% 3rem; overflow:hidden;
+    }
+
+    /* YOUR HERO IMAGE — fills full banner, perfect fit */
+    .ev-hero-img {
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit:cover; object-position:center top;
+      z-index:0;
+    }
+
+    /* Emoji shown only when image is missing */
+    .ev-hero-emoji {
+      display:none;
+      position:absolute; inset:0;
+      align-items:center; justify-content:center;
+      font-size:12rem; opacity:0.15;
+      z-index:0;
+    }
+
+    /* Dark gradient — title always readable */
+    .ev-hero-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(10,10,15,1) 0%, rgba(10,10,15,0.45) 60%, rgba(10,10,15,0.15) 100%);
+      z-index:1;
+    }
+
+    .ev-hero-content { position:relative; z-index:2; width:100%; }
+    .ev-hero-badge {
+      display:inline-block; padding:4px 14px; border-radius:50px;
+      font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+      margin-bottom:0.75rem;
+    }
+    .ev-hero-title {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2rem,5vw,3.5rem); font-weight:900; line-height:1.1;
+    }
+
+    /* ── Content ── */
+    .ev-content { padding:3rem 5%; display:grid; grid-template-columns:1fr 360px; gap:2.5rem; align-items:start; }
+
+    .ev-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; margin-bottom:1.5rem; }
+    .ev-card h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold); margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); }
+    .ev-card p  { color:var(--text-muted); line-height:1.85; font-size:0.95rem; }
+
+    .ev-stats { display:grid; grid-template-columns:1fr 1fr; gap:0.85rem; }
+    .ev-stat { background:var(--dark3); border:1px solid var(--border); border-radius:var(--radius); padding:1rem 1.25rem; }
+    .ev-stat label { color:var(--text-muted); font-size:0.72rem; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:0.35rem; }
+    .ev-stat span  { color:var(--text); font-size:0.95rem; font-weight:500; }
+    .ev-stat.gold span { color:var(--gold); font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; }
+
+    /* ── Booking Panel ── */
+    .ev-panel {
+      background:var(--surface); border:1px solid var(--border-bright);
+      border-radius:var(--radius-lg); padding:2rem;
+      position:sticky; top:90px; overflow:hidden;
+    }
+    .ev-panel::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .ev-panel h3 { font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:1.25rem; }
+
+    .ev-price-box { text-align:center; padding:1.25rem; background:rgba(201,168,76,0.07); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:1.25rem; }
+    .ev-price-box .from   { color:var(--text-muted); font-size:0.78rem; display:block; margin-bottom:0.25rem; }
+    .ev-price-box .amount { font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:900; color:var(--gold); }
+    .ev-price-box .per    { color:var(--text-muted); font-size:0.82rem; }
+
+    .ev-row { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(201,168,76,0.07); font-size:0.88rem; }
+    .ev-row:last-of-type { border-bottom:none; }
+    .ev-row .lbl { color:var(--text-muted); }
+    .ev-row .val { color:var(--text); font-weight:500; }
+    .ev-row .val.available { color:var(--success); }
+    .ev-row .val.low       { color:var(--error); }
+
+    .ev-book-btn {
+      display:block; width:100%; text-align:center;
+      background:var(--gold); color:var(--dark); border:none;
+      padding:15px; border-radius:var(--radius);
+      font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:700;
+      cursor:pointer; transition:all 0.25s; text-decoration:none;
+      margin-top:1.25rem;
+    }
+    .ev-book-btn:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 12px 30px rgba(201,168,76,0.35); }
+
+    .not-found { text-align:center; padding:8rem 5%; }
+    .not-found h2 { font-family:'Playfair Display',serif; font-size:2rem; color:var(--gold); margin-bottom:1rem; }
+    .not-found p  { color:var(--text-muted); margin-bottom:2rem; }
+
+    @media(max-width:900px)  { .ev-content { grid-template-columns:1fr; } .ev-panel { position:static; } }
+    @media(max-width:640px)  { .ev-hero { height:280px; } .ev-stats { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Ticket<span>Verse</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#events" class="active">Events</a></li>
+      <li><a href="index.html#booking">Booking</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="index.html#booking" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div id="pageRoot"></div>
+
+  <script>
+    const events = [
+      { id:1,  type:'movie',   emoji:'🎬', image:'images/kalki.jpg',          title:'Kalki 2898 AD',             date:'Jun 15, 2025', time:'7:30 PM', venue:'INOX Multiplex, Hyderabad',      duration:'3h 6m',  seats:320,   price:250,  desc:'A sci-fi epic that fuses Kalki mythology with a dystopian future. Experience the grandest visual spectacle ever made in Indian cinema — battles, prophecy, and destiny collide across time.' },
+      { id:2,  type:'concert', emoji:'🎵', image:'images/ar-rahman.jpg',       title:'A.R. Rahman Live',           date:'Jun 22, 2025', time:'6:00 PM', venue:'Hitex Exhibition Centre',         duration:'3h 30m', seats:5000,  price:1500, desc:'The Mozart of Madras returns with a spectacular live orchestra. Journey through three decades of chart-toppers from Roja, Lagaan, Dil Se, and Slumdog Millionaire performed live.' },
+      { id:3,  type:'sports',  emoji:'⚽', image:'images/ipl-final.jpg',       title:'IPL Final 2025',             date:'Jun 28, 2025', time:'7:30 PM', venue:'Rajiv Gandhi Stadium, Hyderabad', duration:'4h',     seats:42000, price:800,  desc:'The ultimate showdown of the Indian Premier League. Two champion franchises battle under blazing floodlights for the coveted IPL trophy. Be part of cricket history.' },
+      { id:4,  type:'movie',   emoji:'🎭', image:'images/devara2.jpg',         title:'Devara: Part 2',             date:'Jul 5, 2025',  time:'6:00 PM', venue:'PVR ICON, Banjara Hills',        duration:'2h 45m', seats:180,   price:350,  desc:'The legendary sea king returns in a bigger, darker chapter. Vengeance, power, and betrayal collide as the saga reaches its thunderous conclusion.' },
+      { id:5,  type:'comedy',  emoji:'😂', image:'images/kenny-sebastian.jpg', title:'Kenny Sebastian Live',       date:'Jul 12, 2025', time:'7:00 PM', venue:'Shilpakala Vedika',              duration:'2h',     seats:800,   price:600,  desc:'Kenny Sebastian brings his brand-new stand-up special to Hyderabad. Sharp wit, relatable humour, and musical comedy — an unforgettable evening of laughs.' },
+      { id:6,  type:'concert', emoji:'🥁', image:'images/imagine-dragons.jpg', title:'Imagine Dragons World Tour', date:'Jul 20, 2025', time:'5:00 PM', venue:'GMR Arena, Hyderabad',           duration:'2h 30m', seats:15000, price:3500, desc:'Grammy Award-winning Imagine Dragons bring their record-breaking world tour to India. Thundering anthems including Believer, Thunder, Enemy, and Radioactive — all live.' },
+      { id:7,  type:'sports',  emoji:'🏸', image:'images/badminton.jpg',       title:'Badminton Premier League',   date:'Aug 2, 2025',  time:'3:00 PM', venue:'Gachibowli Indoor Stadium',      duration:'6h',     seats:3500,  price:300,  desc:"Top shuttlers from across India battle for supremacy. Watch PV Sindhu, Lakshya Sen, and Kidambi Srikanth compete in a full day of world-class badminton action." },
+      { id:8,  type:'comedy',  emoji:'🎪', image:'images/aib-comedy.jpg',      title:'AIB Comedy Festival',        date:'Aug 10, 2025', time:'6:30 PM', venue:'Hyderabad Convention Centre',    duration:'3h',     seats:1200,  price:750,  desc:"India's biggest comedy festival — 10+ top comedians, three hours of non-stop laughter spanning observational humour, political satire, dark comedy, and crowd work." }
+    ];
+
+    const badgeClass = { movie:'badge-movie', concert:'badge-concert', sports:'badge-sports', comedy:'badge-comedy' };
+
+    function build(ev) {
+      const low = ev.seats < 300;
+      document.title = ev.title + ' – TicketVerse';
+      document.getElementById('pageRoot').innerHTML = `
+        <a class="back-link" href="index.html#events">← Back to Events</a>
+
+        <div class="ev-hero">
+          <img class="ev-hero-img" src="${ev.image}" alt="${ev.title}" onerror="this.style.display='none';document.getElementById('evEmoji').style.display='flex';" />
+          <div class="ev-hero-emoji" id="evEmoji">${ev.emoji}</div>
+          <div class="ev-hero-overlay"></div>
+          <div class="ev-hero-content">
+            <span class="ev-hero-badge card-badge ${badgeClass[ev.type]}">${ev.type}</span>
+            <h1 class="ev-hero-title">${ev.title}</h1>
+          </div>
+        </div>
+
+        <div class="ev-content">
+          <div>
+            <div class="ev-card">
+              <h3>📖 About This Event</h3>
+              <p>${ev.desc}</p>
+            </div>
+            <div class="ev-card">
+              <h3>📋 Event Details</h3>
+              <div class="ev-stats">
+                <div class="ev-stat"><label>Date</label><span>${ev.date}</span></div>
+                <div class="ev-stat"><label>Time</label><span>${ev.time}</span></div>
+                <div class="ev-stat"><label>Venue</label><span>${ev.venue}</span></div>
+                <div class="ev-stat"><label>Duration</label><span>${ev.duration}</span></div>
+                <div class="ev-stat"><label>Seats Left</label><span>${ev.seats.toLocaleString()}</span></div>
+                <div class="ev-stat gold"><label>Starting Price</label><span>₹${ev.price.toLocaleString()}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ev-panel">
+              <h3>Get Your Tickets</h3>
+              <div class="ev-price-box">
+                <span class="from">Tickets from</span>
+                <div><span class="amount">₹${ev.price.toLocaleString()}</span><span class="per"> / ticket</span></div>
+              </div>
+              <div class="ev-row"><span class="lbl">📅 Date</span><span class="val">${ev.date}</span></div>
+              <div class="ev-row"><span class="lbl">⏰ Time</span><span class="val">${ev.time}</span></div>
+              <div class="ev-row"><span class="lbl">📍 Venue</span><span class="val">${ev.venue}</span></div>
+              <div class="ev-row"><span class="lbl">⏱ Duration</span><span class="val">${ev.duration}</span></div>
+              <div class="ev-row"><span class="lbl">🎟 Seats</span><span class="val ${low ? 'low' : 'available'}">${low ? '⚠ Only ' + ev.seats + ' left!' : ev.seats.toLocaleString() + ' available'}</span></div>
+              <a class="ev-book-btn" href="index.html#booking" onclick="sessionStorage.setItem('bookEventId','${ev.id}')">Book Tickets Now →</a>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const id = parseInt(new URLSearchParams(location.search).get('id'));
+    const ev = events.find(e => e.id === id);
+    if (ev) {
+      build(ev);
+    } else {
+      document.getElementById('pageRoot').innerHTML = `
+        <div class="not-found">
+          <h2>Event Not Found</h2>
+          <p>This event doesn't exist or has been removed.</p>
+          <a href="index.html#events" class="btn-primary">Browse All Events</a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

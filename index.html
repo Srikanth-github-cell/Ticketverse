@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicketVerse – Event Ticket Booking</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <!-- <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" /> -->
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet (Level 2) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- BACKGROUND ORBS -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- ══════════════════════════════════════════
+       NAVIGATION  (Level 1 – Task 3)
+  ══════════════════════════════════════════ -->
+  <nav>
+    <a href="#home" class="nav-logo">Ticket<span>Verse</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home"    class="active" onclick="setActive(this)">Home</a></li>
+      <li><a href="#events"  onclick="setActive(this)">Events</a></li>
+      <li><a href="#booking" onclick="setActive(this)">Booking</a></li>
+      <li><a href="#contact" onclick="setActive(this)">Contact</a></li>
+      <li><a href="#booking" class="nav-cta" onclick="setActive(this)">Book Now</a></li>
+    </ul>
+
+    <!-- Hamburger for mobile (Level 5) -->
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO SECTION  (Level 1 – Task 4)
+  ══════════════════════════════════════════ -->
+  <section id="home">
+    <!--
+      HERO BACKGROUND IMAGE
+      Place your image at:  images/hero-bg.jpg
+      Any wide landscape photo works perfectly.
+    -->
+    <img
+      class="hero-bg-img"
+      src="images/hero-bg.jpg.png"
+      alt="Hero Background"
+      onerror="this.style.display='none';"
+    />
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Live Events &amp; Tickets</div>
+
+      <h1 class="hero-title">
+        Experience the<br />
+        <span class="line2">Extraordinary.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Discover and book tickets for the world's most exciting movies,
+        concerts, sports events, and live shows — all in one place.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#events"  class="btn-primary">Browse Events</a>
+        <a href="#booking" class="btn-outline">Book a Ticket</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Live Events</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">2M+</div>
+          <div class="hero-stat-label">Happy Fans</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">50+</div>
+          <div class="hero-stat-label">Venues</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       EVENTS SECTION  (Level 1 – Task 2 | Level 3)
+  ══════════════════════════════════════════ -->
+  <section id="events">
+    <div class="section-header fade-in">
+      <span class="section-label">Upcoming Events</span>
+      <h2 class="section-title">What's <span>On</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar fade-in">
+      <button class="filter-btn active" onclick="filterEvents('all', this)">All Events</button>
+      <button class="filter-btn"        onclick="filterEvents('movie', this)">🎬 Movies</button>
+      <button class="filter-btn"        onclick="filterEvents('concert', this)">🎵 Concerts</button>
+      <button class="filter-btn"        onclick="filterEvents('sports', this)">⚽ Sports</button>
+      <button class="filter-btn"        onclick="filterEvents('comedy', this)">🎭 Comedy</button>
+    </div>
+
+    <!-- Event Cards injected by JS (Level 3) -->
+    <div class="events-grid" id="eventsGrid"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       BOOKING SECTION  (Level 4 – Tasks 3 & 4)
+  ══════════════════════════════════════════ -->
+  <section id="booking">
+    <div class="section-header fade-in">
+      <span class="section-label">Secure Checkout</span>
+      <h2 class="section-title">Book Your <span>Tickets</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="booking-container fade-in">
+
+      <!-- Name Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name <span class="required">*</span></label>
+          <input type="text" class="form-input" id="firstName" placeholder="John" />
+          <span class="error-msg" id="err-firstName">Please enter your first name</span>
+        </div>
+        <div class="form-group">
+          <label>Last Name <span class="required">*</span></label>
+          <input type="text" class="form-input" id="lastName" placeholder="Doe" />
+          <span class="error-msg" id="err-lastName">Please enter your last name</span>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email Address <span class="required">*</span></label>
+        <input type="email" class="form-input" id="email" placeholder="you@example.com" />
+        <span class="error-msg" id="err-email">Please enter a valid email</span>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" class="form-input" id="phone" placeholder="+91 98765 43210" />
+      </div>
+
+      <!-- Event Select -->
+      <div class="form-group">
+        <label>Select Event <span class="required">*</span></label>
+        <select class="form-select" id="eventSelect" onchange="updatePricing()">
+          <option value="">— Choose an event —</option>
+        </select>
+        <span class="error-msg" id="err-event">Please select an event</span>
+      </div>
+
+      <!-- Ticket Type -->
+      <div class="form-group">
+        <label>Ticket Type <span class="required">*</span></label>
+        <select class="form-select" id="ticketType" onchange="updatePricing()">
+          <option value="standard">Standard – Base Price</option>
+          <option value="premium">Premium – 1.5× Price (Priority Seating)</option>
+          <option value="vip">VIP – 2.5× Price (Exclusive Access)</option>
+        </select>
+      </div>
+
+      <!-- Ticket Counter (Level 4) -->
+      <div class="form-group">
+        <label>Number of Tickets <span class="required">*</span></label>
+        <div class="ticket-counter">
+          <button class="counter-btn" onclick="changeCount(-1)">−</button>
+          <span class="counter-num" id="ticketCount">1</span>
+          <button class="counter-btn" onclick="changeCount(1)">+</button>
+          <span class="counter-label">tickets selected</span>
+        </div>
+      </div>
+
+      <!-- Price Summary -->
+      <div class="price-summary">
+        <div class="price-row">
+          <span class="price-row-label">Event</span>
+          <span class="price-row-val" id="sum-event">—</span>
+        </div>
+        <div class="price-row">
+          <span class="price-row-label">Type</span>
+          <span class="price-row-val" id="sum-type">Standard</span>
+        </div>
+        <div class="price-row">
+          <span class="price-row-label">Unit Price</span>
+          <span class="price-row-val" id="sum-unit">₹0</span>
+        </div>
+        <div class="price-row">
+          <span class="price-row-label">Tickets</span>
+          <span class="price-row-val" id="sum-qty">× 1</span>
+        </div>
+        <div class="price-row">
+          <span class="price-row-label">Convenience Fee (5%)</span>
+          <span class="price-row-val" id="sum-fee">₹0</span>
+        </div>
+        <div class="price-row price-total">
+          <span class="price-row-label" style="font-weight:600;">Total Amount</span>
+          <span class="price-row-val" id="sum-total">₹0</span>
+        </div>
+      </div>
+
+      <!-- Special Requests -->
+      <div class="form-group">
+        <label>Special Requests</label>
+        <textarea class="form-textarea" id="requests"
+          placeholder="Wheelchair access, dietary requirements, etc."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitBooking()">Confirm Booking</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT SECTION  (Level 1 – Task 2)
+  ══════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="section-header fade-in">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">We're Here to <span>Help</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="contact-grid fade-in">
+      <!-- Contact Info Cards -->
+      <div class="contact-info-card">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-text">
+            <label>Email Support</label>
+            <span>support@ticketverse.in</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <label>Helpline</label>
+            <span>1800-TICKET (Mon–Sat, 9am–9pm)</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <label>Head Office</label>
+            <span>Sysslan House, Tech Park,<br />Hyderabad, Telangana 500081</span>
+          </div>
+        </div>
+        <div class="contact-item" style="margin-bottom:0;">
+          <div class="contact-icon">💬</div>
+          <div class="contact-text">
+            <label>Live Chat</label>
+            <span>Available 24/7 on the app</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Help -->
+      <div>
+        <p style="color:var(--text-muted); line-height:1.8; margin-bottom:1.5rem; font-size:0.95rem;">
+          Have a question about your booking, need to cancel or transfer a
+          ticket? Our team is always ready to assist you with a swift and
+          friendly response.
+        </p>
+        <div class="contact-help-card">
+          <h4>Quick Help</h4>
+          <a href="#booking" class="help-link">→ Book or modify tickets</a>
+          <a href="#"        class="help-link">→ Cancellation &amp; refund policy</a>
+          <a href="#"        class="help-link">→ Transfer tickets to a friend</a>
+          <a href="#"        class="help-link">→ Group bookings (10+ tickets)</a>
+          <a href="#"        class="help-link">→ Corporate &amp; event partnerships</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER  (Level 1 – Task 2 | Level 5 – Task 3)
+  ══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo">TicketVerse</a>
+        <p>Your gateway to unforgettable experiences. Book tickets for movies,
+           concerts, sports &amp; live events instantly.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Events</h4>
+        <ul>
+          <li><a href="#events">Movies</a></li>
+          <li><a href="#events">Concerts</a></li>
+          <li><a href="#events">Sports</a></li>
+          <li><a href="#events">Comedy</a></li>
+          <li><a href="#events">Theatre</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#contact">Help Center</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © 2025 TicketVerse. Built during Sysslan IT Solutions Internship Cohort.
+      </p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="LinkedIn">in</a>
+        <a href="#" class="social-btn" title="Twitter">𝕏</a>
+        <a href="#" class="social-btn" title="Instagram">✦</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       SUCCESS MODAL  (Level 4)
+  ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="modal-icon">✓</div>
+      <h2 class="modal-title">Booking Confirmed!</h2>
+      <p class="modal-subtitle">
+        Your tickets have been booked. A confirmation has been sent to
+        <strong id="modal-email">—</strong>
+      </p>
+      <div class="modal-ref" id="modal-ref">TV-000000</div>
+      <p class="modal-subtitle" id="modal-summary" style="font-size:0.85rem;"></p>
+      <button class="btn-primary" style="margin-top:1.25rem; width:100%;" onclick="closeModal()">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript (Level 4) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
